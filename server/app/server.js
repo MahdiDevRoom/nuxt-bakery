@@ -2,12 +2,14 @@ import express from 'express';
 import cors from 'cors';
 import session from 'express-session';
 import path from 'node:path';
+import { rateLimit } from 'express-rate-limit';
 import env from './configs/env.js';
 import db from './sql/db.js';
 import SessionStore from './utils/session.store.js';
 import * as route from './routes/index.js';
 import { hasRole, isAuthenticated } from './middlewares/admin.middleware.js';
 import uploadError from './middlewares/upload-error.middleware.js';
+
 
 // --- App ------------------------------------------------
 const app = express();
@@ -37,6 +39,17 @@ app.use(session({
     maxAge: 1000 * 60 * 60 * 24 * 7,
   },
 }));
+
+// --- Limiter --------------------------------------------
+app.use(rateLimit({
+  windowMs: 1000,
+  limit: 30,
+
+  standardHeaders: true,
+  legacyHeaders: false,
+
+  message: { message: 'Too many requests. Please try again later.' },
+}))
 
 // --- Routes ---------------------------------------------
 app.use('/', route.index);

@@ -39,6 +39,7 @@ app.use(session({
 // --- Routes ---------------------------------------------
 app.use('/', route.index);
 app.use('/auth', route.auth);
+app.use('/api', route.public);
 
 // --- Errors ---------------------------------------------
 app.use((_,res,__) => res.status(404).send('Route Not Found'));

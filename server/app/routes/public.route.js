@@ -1,9 +1,7 @@
 import { Router } from 'express';
-
 import db from '../sql/db.js';
 import * as schema from '../schema/index.js';
 import { productFilters } from '../utils/product-filters.js';
-import { z } from 'zod';
 
 const router = Router();
 
@@ -137,9 +135,7 @@ router.get('/products/count', (req, res) => {
 
 // --- Product --------------------------------------------
 router.get('/product/:slug', (req, res) => {
-  const slugSchema = z.string().trim().min(1).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-
-  const result = slugSchema.safeParse(req.params.slug);
+  const result = schema.createCategory.shape.slug.safeParse(req.params.slug);
 
   if (!result.success) {
     return res.status(400).json({

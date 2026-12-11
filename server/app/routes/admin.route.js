@@ -39,7 +39,7 @@ router.post('/category', (req, res) => {
   `).get(slug, name);
 
   if (existing) {
-    return res.status(409).json({ message: 'Category already exists.'});
+    return res.status(409).json({ message: 'Category already exists.' });
   }
 
   const category = db.prepare(`
@@ -203,15 +203,16 @@ router.post('/product', uploadProductImage, (req, res) => {
   const placeholders = categories.map(() => '?').join(', ');
 
   const existingCategories = db.prepare(`
-    SELECT id FROM categories
-    WHERE id IN (${placeholders})
+    SELECT id, slug FROM categories
+    WHERE slug IN (${placeholders})
   `).all(...categories);
 
   if (existingCategories.length !== categories.length) {
     removeUploadedImage(req);
-
     return res.status(400).json({ message: 'One or more categories do not exist.' });
   }
+
+  const categoryIds = existingCategories.map(category => category.id);
 
   try {
     db.exec('BEGIN');
@@ -234,7 +235,7 @@ router.post('/product', uploadProductImage, (req, res) => {
       VALUES (?, ?)
     `);
 
-    for (const categoryId of categories) {
+    for (const categoryId of categoryIds) {
       insertCategory.run(productId, categoryId);
     }
 
@@ -328,19 +329,25 @@ router.patch('/product/:id', uploadProductImage, (req, res) => {
     }
   }
 
+  let categoryIds;
+
   if (categories) {
     const placeholders = categories.map(() => '?').join(', ');
 
     const existingCategories = db.prepare(`
-      SELECT id FROM categories
-      WHERE id IN (${placeholders})
+      SELECT id, slug FROM categories
+      WHERE slug IN (${placeholders})
     `).all(...categories);
 
     if (existingCategories.length !== categories.length) {
       removeUploadedImage(req);
 
-      return res.status(400).json({ message: 'One or more categories do not exist.' });
+      return res.status(400).json({
+        message: 'One or more categories do not exist.',
+      });
     }
+
+    categoryIds = existingCategories.map(category => category.id);
   }
 
   const image = req.file?.filename ?? product.image;
@@ -377,7 +384,7 @@ router.patch('/product/:id', uploadProductImage, (req, res) => {
         VALUES (?, ?)
       `);
 
-      for (const categoryId of categories) {
+      for (const categoryId of categoryIds) {
         insertCategory.run(id.data, categoryId);
       }
     }

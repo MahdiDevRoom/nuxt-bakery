@@ -43,5 +43,5 @@ export default z.object({
         return z.NEVER;
       }
     })
-    .pipe(z.array(z.number().int().positive()).min(1, 'At least one category is required.')),
+    .pipe(z.array(z.string().min(1, 'At least one category is required.'))),
 });

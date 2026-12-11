@@ -3,7 +3,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "node --watch=app app/server.js",
-		"sevrer": "node app/server.js",
+		"server": "node app/server.js",
 		"seed": "node app/sql/seed.js",
 		"secret-key": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\""
 	},

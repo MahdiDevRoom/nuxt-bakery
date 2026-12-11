@@ -9,3 +9,5 @@ client/node_modules/
 
 # Server
 server/node_modules/
+server/database/
+server/.env

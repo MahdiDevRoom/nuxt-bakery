@@ -1,0 +1,14 @@
+{
+  "name": "nuxt-bakery",
+  "scripts": {
+    "install:all": "npm --prefix=client install && npm --prefix=server install",
+    "ci:all": "npm --prefix=client ci && npm --prefix=server ci",
+    "dev": "npm run dev:client & npm run dev:server",
+    "dev:client": "npm --prefix=client run dev",
+    "dev:server": "npm --prefix=server run server",
+    "build": "npm --prefix=client run generate"
+  },
+  "dependencies": {
+    "@nuxt/image": "^2.2.1"
+  }
+}

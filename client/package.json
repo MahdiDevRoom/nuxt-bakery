@@ -1,0 +1,21 @@
+{
+  "name": "client",
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --host",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/image": "^2.2.1",
+    "@pinia/nuxt": "^1.0.3",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.0",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "reicon-vue": "^1.2.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  }
+}

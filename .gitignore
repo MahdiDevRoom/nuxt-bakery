@@ -1,0 +1,11 @@
+# Client
+client/.output/
+client/.data/
+client/.nuxt/
+client/.nitro/
+client/.cache/
+client/dist/
+client/node_modules/
+
+# Server
+server/node_modules/

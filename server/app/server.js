@@ -10,7 +10,6 @@ import * as route from './routes/index.js';
 import { hasRole, isAuthenticated } from './middlewares/admin.middleware.js';
 import uploadError from './middlewares/upload-error.middleware.js';
 
-
 // --- App ------------------------------------------------
 const app = express();
 
@@ -56,6 +55,7 @@ app.use('/', route.index);
 app.use('/api', route.public);
 app.use('/auth', route.auth);
 app.use('/admin', isAuthenticated, hasRole(0, 1), route.admin);
+app.use('/owner', isAuthenticated, hasRole(0), route.owner);
 
 // --- Static Files ---------------------------------------
 app.use('/images', express.static(path.resolve(import.meta.dirname, '../upload/images')));

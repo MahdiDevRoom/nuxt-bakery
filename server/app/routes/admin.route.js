@@ -174,6 +174,48 @@ router.delete('/category/:id', (req, res) => {
   });
 });
 
+// --- Get Product ----------------------------------------
+router.get('/product/:id', (req, res) => {
+  const result = schema.id.safeParse(req.params.id);
+
+  if (!result.success) {
+    return res.status(400).json({ message: 'Invalid product ID.' });
+  }
+
+  const { id } = result.data;
+
+  const product = db.prepare(`
+    SELECT id, slug, name, description, price, image, is_available, updated_at
+    FROM products
+    WHERE id = ?
+  `).get(id);
+
+  if (!product) {
+    return res.status(404).json({
+      message: 'Product not found.',
+    });
+  }
+
+  const categories = db.prepare(`
+    SELECT
+      categories.id,
+      categories.slug,
+      categories.name
+    FROM product_categories
+    INNER JOIN categories
+    ON categories.id = product_categories.category_id
+    WHERE product_categories.product_id = ?
+  `).all(id);
+
+  product.categories = categories.map(category => ({
+    id: category.id,
+    slug: category.slug,
+    name: category.name,
+  }));
+
+  return res.status(200).json({ product });
+});
+
 // --- Create Product -------------------------------------
 router.post('/product', uploadProductImage, (req, res) => {
   const result = schema.createProduct.safeParse(req.body);

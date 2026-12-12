@@ -29,7 +29,12 @@ export default z.object({
     .string()
     .min(32, 'SESSION_SECRET must be at least 32 characters'),
 
-  RESEND_API_KEY: z
+  GOOGLE_APP_PASSWORD: z
     .string()
-    .min(1, 'RESEND_API_KEY is required'),
+    .min(1, 'GOOGLE_APP_PASSWORD is required'),
+
+  GOOGLE_EMAIL: z
+    .email({ error: 'Invalid email address' })
+    .trim()
+    .toLowerCase(),
 })

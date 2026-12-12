@@ -6,3 +6,5 @@ export { default as createCategory } from './create-category.schema.js';
 export { default as updateCategory } from './update-category.schema.js';
 export { default as createProduct } from './create-product.schema.js';
 export { default as updateProduct } from './update-product.schema.js';
+export { default as id } from './id.schema.js';
+export { default as updateAdmin } from './update-admin.schema.js';
